@@ -31,7 +31,7 @@ export const ui = {
   stats: [
     { n: 2, plus: true, l: { en: 'Years experience', ar: 'سنين خبرة' } },
     { n: 10, plus: true, l: { en: 'Apps shipped', ar: 'تطبيق منشور' } },
-    { n: 1000, plus: true, l: { en: 'Downloads (Marsaai)', ar: 'تحميل (مرساي)' } },
+    { n: 1000, plus: true, l: { en: 'App Store downloads (Marsaai)', ar: 'تحميل على App Store (مرساي)' } },
     { n: 2, plus: false, l: { en: 'Stores: iOS & Android', ar: 'متجرين: iOS و Android' } },
   ] as { n: number; plus: boolean; l: T }[],
   workTitle: { en: 'Selected work', ar: 'أعمال مختارة' },
@@ -66,6 +66,8 @@ export type Project = {
   shots: string[]
   /** shots are store screenshots with their own device frame */
   poster?: boolean
+  /** landscape store screenshots */
+  wide?: boolean
   logo?: string
   links?: { play?: string; apple?: string }
 }
@@ -93,6 +95,26 @@ export const projects: Project[] = [
     links: { play: 'https://play.google.com/store/apps/details?id=net.engazat.foxpos' },
   },
   {
+    id: 'jaeek',
+    name: { en: 'Jaeek', ar: 'جايك' },
+    cat: 'mobile',
+    year: '2025',
+    hue: ['#a855f7', '#6d5bd0'],
+    blurb: {
+      en: 'Ride-hailing with separate customer and driver apps: request a trip on the map, follow it live and pay from a wallet. 5,000+ Google Play downloads each.',
+      ar: 'تطبيق مشاوير بنسختين للعميل والكابتن: اطلب رحلتك على الخريطة وتابعها لحظياً وادفع من المحفظة. +5000 تحميل لكل تطبيق على Google Play.',
+    },
+    features: [
+      { en: 'Main contributor to the customer app: trip ordering, live updates, trip history and wallet', ar: 'المساهم الرئيسي في تطبيق العميل: طلب الرحلة، تحديثات لحظية، سجل الرحلات والمحفظة' },
+      { en: 'Driver arrival time and distance estimates on Google Maps', ar: 'تقدير وقت ومسافة وصول الكابتن على خرائط جوجل' },
+      { en: 'Contributed sign-up, trip and withdrawal screens to the driver app', ar: 'شاركت في شاشات التسجيل والرحلات والسحب في تطبيق الكابتن' },
+    ],
+    stack: ['Flutter', 'Bloc', 'Clean Architecture', 'Google Maps', 'Pusher', 'FCM'],
+    shots: [],
+    logo: '/projects/jaeek/logo.webp',
+    links: { play: 'https://play.google.com/store/apps/details?id=com.jaeek.jaeekcleintapp', apple: 'https://apps.apple.com/app/id6511245218' },
+  },
+  {
     id: 'moneeb',
     name: { en: 'Moneeb', ar: 'منيب' },
     cat: 'mobile',
@@ -116,14 +138,35 @@ export const projects: Project[] = [
     links: { play: 'https://play.google.com/store/apps/details?id=com.moneeb.sa', apple: 'https://apps.apple.com/app/id6800002514' },
   },
   {
+    id: 'weway',
+    name: { en: 'WeWay', ar: 'رحلتنا — WeWay' },
+    cat: 'mobile',
+    year: '2026',
+    hue: ['#22a06b', '#2f6fb5'],
+    blurb: {
+      en: 'Plan group trips in one place: live location of every member on the map, a chat per trip, and shared expenses.',
+      ar: 'نظّم الرحلات الجماعية في مكان واحد: موقع كل المشاركين لحظياً على الخريطة، شات لكل رحلة، ومصاريف مشتركة.',
+    },
+    features: [
+      { en: 'Trip creation, public trips and join requests', ar: 'إنشاء الرحلات، الرحلات العامة وطلبات الانضمام' },
+      { en: 'Invite links that open the trip directly in the app', ar: 'روابط دعوة تفتح الرحلة مباشرة داخل التطبيق' },
+      { en: 'Live map location sharing and PDF trip reports', ar: 'مشاركة الموقع المباشر على الخريطة وتقارير PDF للرحلة' },
+    ],
+    stack: ['Flutter', 'GetX', 'REST', 'Socket.IO', 'Google Maps', 'FCM'],
+    shots: [1, 2, 3, 4, 5].map((n) => `/projects/weway/${n}.webp`),
+    poster: true,
+    logo: '/projects/weway/logo.webp',
+    links: { play: 'https://play.google.com/store/apps/details?id=com.linkcom.weway', apple: 'https://apps.apple.com/app/id6758885668' },
+  },
+  {
     id: 'marsaai',
     name: { en: 'Marsaai', ar: 'مرساي' },
     cat: 'mobile',
     year: '2025',
     hue: ['#38bdf8', '#2563eb'],
     blurb: {
-      en: 'Seafood restaurant app with table reservation, a real-time waiting queue and in-restaurant ordering. 1,000+ downloads.',
-      ar: 'تطبيق مطعم مأكولات بحرية: حجز طاولات، طابور انتظار لحظي وطلب الأكل من داخل المطعم. +1000 تحميل.',
+      en: 'Seafood restaurant app with table reservation, a real-time waiting queue and in-restaurant ordering. 1,000+ App Store downloads.',
+      ar: 'تطبيق مطعم مأكولات بحرية: حجز طاولات، طابور انتظار لحظي وطلب الأكل من داخل المطعم. +1000 تحميل على App Store.',
     },
     features: [
       { en: 'Live queue with position tracking, auto-redirect to menu', ar: 'طابور لحظي بتتبع الدور وتحويل تلقائي للمنيو' },
@@ -219,6 +262,27 @@ export const projects: Project[] = [
     links: { play: 'https://play.google.com/store/apps/details?id=com.ma.code.master.salon.my_projects' },
   },
   {
+    id: 'palcenter',
+    name: { en: 'Palestine Center', ar: 'مركز فلسطين' },
+    cat: 'mobile',
+    year: '2026',
+    hue: ['#8b3a8f', '#f0a500'],
+    blurb: {
+      en: 'Follow-up app for a special education center: teachers record progress and parents see achievements and individual plans.',
+      ar: 'تطبيق متابعة لمركز تربية خاصة: المعلم يوثّق التقدم، وولي الأمر يتابع الإنجازات والخطط الفردية.',
+    },
+    features: [
+      { en: 'Maintained and improved the app with two other developers', ar: 'صيانة وتطوير التطبيق مع مطورين آخرين' },
+      { en: 'Paginated student and chat lists, attendance and profile fixes', ar: 'تحميل تدريجي لقوائم الطلاب والمحادثات وإصلاحات الحضور والملف الشخصي' },
+      { en: 'Prepared and shipped iOS releases', ar: 'تجهيز ونشر إصدارات iOS' },
+    ],
+    stack: ['Flutter', 'GetX', 'REST', 'Socket.IO'],
+    shots: [1, 2].map((n) => `/projects/palcenter/${n}.webp`),
+    poster: true,
+    logo: '/projects/palcenter/logo.webp',
+    links: { play: 'https://play.google.com/store/apps/details?id=com.linkcom.palcenter', apple: 'https://apps.apple.com/app/id6758886797' },
+  },
+  {
     id: 'egypt',
     name: { en: 'Egypt Stores', ar: 'مخازن مصر' },
     cat: 'mobile',
@@ -238,6 +302,48 @@ export const projects: Project[] = [
     poster: true,
     logo: '/projects/egypt/logo.webp',
     links: { play: 'https://play.google.com/store/apps/details?id=com.egyptstores.user', apple: 'https://apps.apple.com/app/id6787989424' },
+  },
+  {
+    id: 'haraj',
+    name: { en: 'Haraj 10', ar: 'حراج 10' },
+    cat: 'mobile',
+    year: '2025',
+    hue: ['#238a74', '#0f5f50'],
+    blurb: {
+      en: 'Local classifieds marketplace for cars, electronics, furniture and services, with in-app chat. I handled its iOS release.',
+      ar: 'سوق إعلانات محلي للسيارات والإلكترونيات والأثاث والخدمات مع شات داخل التطبيق. توليت إصدار iOS.',
+    },
+    features: [
+      { en: 'iOS project setup and configuration', ar: 'إعداد وتهيئة مشروع iOS' },
+      { en: 'Fixed app start-up on iOS', ar: 'إصلاح تشغيل التطبيق على iOS' },
+      { en: 'Built and shipped the App Store releases', ar: 'بناء ونشر إصدارات App Store' },
+    ],
+    stack: ['Flutter', 'GetX', 'iOS', 'App Store'],
+    shots: [1, 2, 3, 4, 5, 6].map((n) => `/projects/haraj/${n}.webp`),
+    poster: true,
+    logo: '/projects/haraj/logo.webp',
+    links: { play: 'https://play.google.com/store/apps/details?id=com.link.haraj', apple: 'https://apps.apple.com/app/id6747648839' },
+  },
+  {
+    id: 'gawbhom',
+    name: { en: 'Gawbhom', ar: 'جاوبهم' },
+    cat: 'mobile',
+    year: '2025',
+    hue: ['#2f7bff', '#0b3a78'],
+    blurb: {
+      en: 'Arabic trivia game: answer against the clock, collect points and challenge friends. I handled its iOS releases.',
+      ar: 'لعبة أسئلة عربية: جاوب ضد الوقت، اجمع النقاط وتحدى أصحابك. توليت إصدارات iOS.',
+    },
+    features: [
+      { en: 'Built and shipped the App Store releases', ar: 'بناء ونشر إصدارات App Store' },
+      { en: 'Fixed the start-up flow and iOS app icon', ar: 'إصلاح شاشة البداية وأيقونة iOS' },
+    ],
+    stack: ['Flutter', 'GetX', 'iOS', 'App Store'],
+    shots: [1, 2, 3, 4].map((n) => `/projects/gawbhom/${n}.webp`),
+    poster: true,
+    wide: true,
+    logo: '/projects/gawbhom/logo.webp',
+    links: { apple: 'https://apps.apple.com/app/id6748177275' },
   },
 ]
 

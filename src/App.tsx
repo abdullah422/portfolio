@@ -70,7 +70,7 @@ function SectionHead({ title, sub, id }: { title: string; sub?: string; id: stri
 
 function Phone3D({ p, shot, lang }: { p: Project; shot?: string; lang: Lang }) {
   if (p.poster && shot) {
-    return <img src={shot} alt={tr(p.name, lang)} loading="lazy" className="mx-auto w-[210px] rounded-[28px]" style={{ boxShadow: `0 30px 80px -20px ${p.hue[0]}55` }} />
+    return <img src={shot} alt={tr(p.name, lang)} loading="lazy" className={`mx-auto ${p.wide ? 'w-[256px] rounded-2xl' : 'w-[210px] rounded-[28px]'}`} style={{ boxShadow: `0 30px 80px -20px ${p.hue[0]}55` }} />
   }
   return (
     <div className="relative mx-auto w-[210px] aspect-[9/19] rounded-[34px] p-[7px] shadow-2xl" style={{ background: 'linear-gradient(145deg,#2a2d3a,#0b0c12)', boxShadow: `0 30px 80px -20px ${p.hue[0]}55` }}>
